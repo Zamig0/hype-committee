@@ -1,0 +1,19 @@
+pydantic>=2.6.0
+
+# Pick whichever backend(s) you use:
+anthropic>=0.34.0      # for the Claude API backend
+openai>=1.30.0          # for any local OpenAI-compatible server (Ollama, llama.cpp, vLLM, LM Studio)
+
+# AliExpress scraper source (data_sources.AliExpressScraperSource)
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+pytrends>=4.9.2   # Google Trends growth signal (unofficial library)
+
+# history.py (SQLite, built into Python) and margin.py (pure Python) need no
+# extra dependencies.
+
+# Meta Ad Library check (meta_ads.py) -- only uses requests, already listed above.
+# Setup: export META_ACCESS_TOKEN=... (https://www.facebook.com/ads/library/api/)
+
+# Web dashboard (webapp/app.py)
+flask>=3.0.0

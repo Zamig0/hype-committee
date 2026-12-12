@@ -1,0 +1,36 @@
+# Quick start (no API keys needed):
+#     docker compose up demo          ->  http://127.0.0.1:5000
+#
+# Real usage (needs .env, see .env.example):
+#     docker compose --profile real up dashboard
+#     docker compose --profile real run --rm scan --backend local --model llama3.1
+#     docker compose --profile real run --rm scan --input /app/candidates.json
+
+services:
+  demo:
+    build: .
+    command: sh -c "python main.py --demo && python webapp/app.py"
+    ports:
+      - "127.0.0.1:5000:5000"
+
+  dashboard:
+    build: .
+    profiles: ["real"]
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - ./webapp:/app/webapp          # keeps history.db and products.json on your machine
+
+  scan:
+    build: .
+    profiles: ["real"]
+    entrypoint: ["python", "main.py"]
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./webapp:/app/webapp
+      - ./candidates.json:/app/candidates.json:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"   # reach Ollama running on the host
+    # Local model example: --backend local --base-url http://host.docker.internal:11434/v1

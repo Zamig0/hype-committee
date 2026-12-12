@@ -1,0 +1,422 @@
+{
+  "_note": "SYNTHETIC SAMPLE DATA for `python main.py --demo`. Hand-written, NOT real model output and NOT real market data.",
+  "products": {
+    "Cloud Mood Lamp (RGB, USB-C)": {
+      "trend_brief": "Cloud-shaped RGB night lamp with strong real demand evidence: ~18.4k AliExpress orders, rating 4.7 over 3,120 reviews, Google Trends interest up 38.5% over 7 days. 7 of 12 matching Meta ads are still active, the longest for 96 days. Visuals sit in the #cleangirl / #aesthetic-room / #gamingsetup clusters. 140 similar listings found. Complaint scan found 2 quality and 1 shipping keyword hits.",
+      "forecast": {
+        "aesthetic_appeal": "Soft, glowing, photogenic object that transforms a dark room instantly -- ideal for room-tour and before/after clips.",
+        "emotional_triggers": [
+          "satisfaction/ASMR",
+          "transformation",
+          "cozy aspiration"
+        ],
+        "relevant_subcultures": [
+          "#cleangirl",
+          "#roomtour",
+          "#gamingsetup"
+        ],
+        "impulse_buy_rationale": "Real signals are strong: 18.4k orders, +38.5% Trends growth and 7 active Meta ads (longest 96 days) mean advertisers are already profiting from it. A lamp turning on is a 2-second visual payoff.",
+        "virality_score": 88
+      },
+      "realist": {
+        "logistical_risks": [
+          "USB-C rechargeable units from some suppliers ship with weak batteries",
+          "Silicone shell can arrive scuffed if packed loose"
+        ],
+        "quality_concerns": [
+          "2 quality-issue keyword hits in reviews (battery life, remote range)"
+        ],
+        "market_saturation_assessment": "140 similar listings -- moderately saturated, but differentiation via content is still possible.",
+        "estimated_return_rate_risk": "low - mostly cosmetic complaints",
+        "brand_risk_score": 28
+      },
+      "feasibility": {
+        "verdict": "easy",
+        "reasoning": "Simple soft-edged object with no moving parts or text; a product photo can be composited onto an AI persona's nightstand with lighting effects added.",
+        "has_complex_mechanical_parts": false,
+        "has_specific_logos_or_text": false,
+        "is_apparel_or_silhouette_based": false,
+        "generation_difficulty_score": 12,
+        "recommended_generation_approach": "img2video of the real product photo on a bedside table, AI persona reaching to switch it on"
+      },
+      "verdict": {
+        "product_name": "Cloud Mood Lamp (RGB, USB-C)",
+        "category": "Home Decor / Ambient Lighting",
+        "hype_potential_analysis": "Strong, evidence-backed viral candidate: large real order volume, rising search interest and long-running active ads. The lamp's instant 'room transformation' payoff suits 6-second clips.",
+        "ai_content_feasibility": "Very easy for current generators -- no mechanics or text; composite the real product photo over an AI-generated cozy room.",
+        "red_flags": [
+          "Moderate saturation (140 similar listings) -- needs a distinctive content angle",
+          "Battery/remote complaints appear in 2 review hits"
+        ],
+        "marketing_angles": [
+          {
+            "platform": "tiktok",
+            "ai_video_prompt": "POV shot of a dim bedroom; an AI persona in a hoodie taps the cloud lamp and the room washes from white to violet to teal, slow push-in, lo-fi audio.",
+            "persona_suggestion": "Cozy gamer-girl roommate"
+          },
+          {
+            "platform": "instagram_reels",
+            "ai_video_prompt": "Split-screen before/after of a bare shelf vs. the same shelf glowing with the cloud lamp, soft whoosh transition, caption 'tiny glow-up'.",
+            "persona_suggestion": "Aesthetic room-tour creator"
+          }
+        ],
+        "confidence_score": 91,
+        "component_scores": null
+      }
+    },
+    "Pearl Droplet Layered Necklace Set": {
+      "trend_brief": "Layered pearl necklace set, ~9.2k orders, rating 4.5 (1,780 reviews), Trends +14.2% over 7 days. 3 of 9 matching Meta ads still active, longest 41 days. Fits #cleangirl / #coquette / #oldmoney jewelry clusters. 310 similar listings -- crowded category. 4 quality-complaint keyword hits (tarnish, clasp).",
+      "forecast": {
+        "aesthetic_appeal": "Timeless pearl-and-gold look that photographs well on skin and fits several trending aesthetics.",
+        "emotional_triggers": [
+          "aspiration",
+          "gift-ability",
+          "self-expression"
+        ],
+        "relevant_subcultures": [
+          "#cleangirl",
+          "#coquette",
+          "#oldmoney"
+        ],
+        "impulse_buy_rationale": "Healthy 9.2k orders, 3 active ads and rising Trends show real demand; layered-jewelry 'get ready with me' clips convert well as impulse buys.",
+        "virality_score": 84
+      },
+      "realist": {
+        "logistical_risks": [
+          "Small items can get lost in transit without tracked shipping"
+        ],
+        "quality_concerns": [
+          "4 quality hits: gold-tone plating tarnishing, weak clasps"
+        ],
+        "market_saturation_assessment": "310 similar listings -- heavily saturated; price competition likely.",
+        "estimated_return_rate_risk": "medium - tarnish complaints drive refunds",
+        "brand_risk_score": 38
+      },
+      "feasibility": {
+        "verdict": "easy",
+        "reasoning": "Jewelry on a persona is a silhouette/close-up use case; fine chain detail is the only risk and can be handled with a real product close-up overlay.",
+        "has_complex_mechanical_parts": false,
+        "has_specific_logos_or_text": false,
+        "is_apparel_or_silhouette_based": false,
+        "generation_difficulty_score": 18,
+        "recommended_generation_approach": "AI persona neckline close-ups with the real product photo overlaid for chain detail"
+      },
+      "verdict": {
+        "product_name": "Pearl Droplet Layered Necklace Set",
+        "category": "Jewelry & Accessories",
+        "hype_potential_analysis": "Good, proven-demand jewelry pick; the aesthetic fit is broad and ads are running. Saturation and tarnish complaints cap the upside.",
+        "ai_content_feasibility": "Easy: close-up beauty shots; use a real macro photo for chain detail.",
+        "red_flags": [
+          "Very saturated category (310 listings)",
+          "Plating tarnish and clasp complaints -> refund risk"
+        ],
+        "marketing_angles": [
+          {
+            "platform": "tiktok",
+            "ai_video_prompt": "GRWM clip: an AI persona clasps the layered pearl set, tilts toward window light, text overlay 'the 10-second outfit upgrade'.",
+            "persona_suggestion": "Soft-girl GRWM creator"
+          },
+          {
+            "platform": "instagram_reels",
+            "ai_video_prompt": "Macro slow-pan across collarbone with the three pearl layers catching sunlight, ambient piano, gift-idea caption.",
+            "persona_suggestion": "Minimalist lifestyle curator"
+          }
+        ],
+        "confidence_score": 87,
+        "component_scores": null
+      }
+    },
+    "Sunset Projection Lamp 16-Color": {
+      "trend_brief": "Sunset projection lamp with very high volume: ~31.2k orders, rating 4.4 over 6,410 reviews, Trends +9% (plateauing). 14 of 25 matching Meta ads are active; longest has run 180 days. 520 similar listings -- a saturated, evergreen product. Complaint scan: 6 quality and 3 shipping hits.",
+      "forecast": {
+        "aesthetic_appeal": "Golden-hour glow on a wall is instantly 'scroll-stopping' and a long-running TikTok staple.",
+        "emotional_triggers": [
+          "aesthetic mood",
+          "nostalgia",
+          "transformation"
+        ],
+        "relevant_subcultures": [
+          "#sunsetlamp",
+          "#roomtransformation",
+          "#vibes"
+        ],
+        "impulse_buy_rationale": "Strongest demand evidence in the batch: 31.2k orders and a 180-day active ad. Trends growth is flat, so this is proven rather than rising.",
+        "virality_score": 90
+      },
+      "realist": {
+        "logistical_risks": [
+          "Tripod stands snap in transit",
+          "Shipping delays reported in 3 review hits"
+        ],
+        "quality_concerns": [
+          "6 quality hits: dim projection, motor noise"
+        ],
+        "market_saturation_assessment": "520 similar listings -- the most saturated product here; expect margin pressure and ad fatigue.",
+        "estimated_return_rate_risk": "medium-high - defect and DOA complaints",
+        "brand_risk_score": 52
+      },
+      "feasibility": {
+        "verdict": "easy",
+        "reasoning": "Output is a light effect on a wall -- generators handle glow and color gradients well; no readable text or fine mechanics are visible.",
+        "has_complex_mechanical_parts": false,
+        "has_specific_logos_or_text": false,
+        "is_apparel_or_silhouette_based": false,
+        "generation_difficulty_score": 15,
+        "recommended_generation_approach": "Text-to-video of a sunset-lit room with the real lamp photo composited at the base"
+      },
+      "verdict": {
+        "product_name": "Sunset Projection Lamp 16-Color",
+        "category": "Home Decor / Ambient Lighting",
+        "hype_potential_analysis": "Proven evergreen winner with the longest-running ads of the set, but saturation and defect complaints pull the score below the very top.",
+        "ai_content_feasibility": "Easy: the effect is light and color, which AI tools render consistently.",
+        "red_flags": [
+          "Extremely saturated (520 similar listings)",
+          "Motor noise and dim-output complaints (6 hits) plus shipping delays"
+        ],
+        "marketing_angles": [
+          {
+            "platform": "tiktok",
+            "ai_video_prompt": "Lights off, an AI persona presses the remote; the wall fades into a golden sunset gradient, camera tilts to show the lamp, trending lo-fi beat.",
+            "persona_suggestion": "Chill apartment-vibes creator"
+          },
+          {
+            "platform": "instagram_reels",
+            "ai_video_prompt": "Time-lapse of a plain room becoming a sunset scene in five color changes, caption 'sunset on demand'.",
+            "persona_suggestion": "Aesthetic decor storyteller"
+          }
+        ],
+        "confidence_score": 84,
+        "component_scores": null
+      }
+    },
+    "Cat-Ear Silicone Scalp Massager": {
+      "trend_brief": "Cat-ear silicone scalp massager: ~22.7k orders, rating 4.6 (4,890 reviews), Trends +27% in 7 days. 2 of 4 matching Meta ads active, longest 33 days. Clusters: #asmr, #haircare, #selfcare. 260 similar listings. Only 1 quality-complaint keyword hit. Supplier cost is very low.",
+      "forecast": {
+        "aesthetic_appeal": "Cute shape plus a satisfying massage motion -- the ASMR angle is built in.",
+        "emotional_triggers": [
+          "satisfaction/ASMR",
+          "self-care",
+          "cuteness"
+        ],
+        "relevant_subcultures": [
+          "#asmr",
+          "#haircare",
+          "#selfcare"
+        ],
+        "impulse_buy_rationale": "22.7k orders and +27% Trends growth indicate genuine momentum; low price makes it an easy impulse add-on.",
+        "virality_score": 80
+      },
+      "realist": {
+        "logistical_risks": [
+          "Low unit price means shipping cost eats margin on single-item orders"
+        ],
+        "quality_concerns": [
+          "Only 1 quality hit -- generally well reviewed"
+        ],
+        "market_saturation_assessment": "260 similar listings -- crowded, differentiation mostly via bundles and content.",
+        "estimated_return_rate_risk": "low - cheap item, rare returns",
+        "brand_risk_score": 35
+      },
+      "feasibility": {
+        "verdict": "easy",
+        "reasoning": "Hand-held silicone object with no text or mechanics; the massage motion can be shown with a short simple loop.",
+        "has_complex_mechanical_parts": false,
+        "has_specific_logos_or_text": false,
+        "is_apparel_or_silhouette_based": false,
+        "generation_difficulty_score": 20,
+        "recommended_generation_approach": "img2video of a hand using the real product photo on hair in a shower-lit setting"
+      },
+      "verdict": {
+        "product_name": "Cat-Ear Silicone Scalp Massager",
+        "category": "Beauty & Health",
+        "hype_potential_analysis": "Solid, low-risk impulse product with rising interest and a built-in ASMR hook. Thin absolute profit per unit limits ad scaling.",
+        "ai_content_feasibility": "Easy: simple object, short motion loop.",
+        "red_flags": [
+          "Very low cost means absolute margin is small -- needs bundles or upsells",
+          "260 similar listings"
+        ],
+        "marketing_angles": [
+          {
+            "platform": "tiktok",
+            "ai_video_prompt": "Close-up ASMR of an AI persona massaging shampoo foam with the cat-ear brush, soft water sounds, caption 'my scalp thanks me'.",
+            "persona_suggestion": "Self-care ASMR creator"
+          },
+          {
+            "platform": "instagram_reels",
+            "ai_video_prompt": "Sunday-reset montage: candle, towel wrap, scalp massage close-up, calm voiceover.",
+            "persona_suggestion": "Wellness routine creator"
+          }
+        ],
+        "confidence_score": 82,
+        "component_scores": null
+      }
+    },
+    "Magnetic Phone Charm Chain": {
+      "trend_brief": "Magnetic phone charm chain: ~3.1k orders, rating 4.3 over 640 reviews. No Google Trends signal and no Meta ads data available. 90 similar listings. No complaint keyword scan results. Fits #y2k and #phonedecor clusters loosely.",
+      "forecast": {
+        "aesthetic_appeal": "Cute and trend-adjacent (Y2K phone decor) but visually small on camera.",
+        "emotional_triggers": [
+          "self-expression",
+          "cuteness"
+        ],
+        "relevant_subcultures": [
+          "#y2k",
+          "#phonedecor"
+        ],
+        "impulse_buy_rationale": "Modest 3.1k orders; no trend or ad data available, so this is mostly aesthetic judgment -- not demand-validated.",
+        "virality_score": 66
+      },
+      "realist": {
+        "logistical_risks": [
+          "Magnet strength varies by supplier batch"
+        ],
+        "quality_concerns": [
+          "No complaint data available -- absence of data is not evidence of safety"
+        ],
+        "market_saturation_assessment": "90 similar listings -- moderate.",
+        "estimated_return_rate_risk": "medium - magnet may weaken over time",
+        "brand_risk_score": 40
+      },
+      "feasibility": {
+        "verdict": "moderate",
+        "reasoning": "Small beads and a metal clasp require fine detail consistency, but a real-photo overlay can compensate.",
+        "has_complex_mechanical_parts": false,
+        "has_specific_logos_or_text": false,
+        "is_apparel_or_silhouette_based": false,
+        "generation_difficulty_score": 30,
+        "recommended_generation_approach": "Static product overlay on an AI persona's phone in a cafe scene"
+      },
+      "verdict": {
+        "product_name": "Magnetic Phone Charm Chain",
+        "category": "Phone Accessories",
+        "hype_potential_analysis": "Plausible niche accessory but no real demand signals beyond a modest order count; the committee cannot confirm virality.",
+        "ai_content_feasibility": "Moderate: small details need a product-photo overlay.",
+        "red_flags": [
+          "No demand validation (no trend/ad data)",
+          "Small item, low visual impact on video"
+        ],
+        "marketing_angles": [
+          {
+            "platform": "tiktok",
+            "ai_video_prompt": "An AI persona dresses up a plain phone with the charm chain in a 'phone makeover' clip.",
+            "persona_suggestion": "Y2K accessory fan"
+          }
+        ],
+        "confidence_score": 64,
+        "component_scores": null
+      }
+    },
+    "Posture Corrector Vest with Vibration Alerts": {
+      "trend_brief": "Posture corrector vest with vibration module: ~4.2k orders, rating 3.9 over 980 reviews, Trends +3% (flat). 1 of 6 matching Meta ads active, longest 22 days. 180 similar listings. Complaint scan: 9 quality hits (sizing, motor failure) and 2 shipping hits.",
+      "forecast": {
+        "aesthetic_appeal": "Functional, not especially scroll-stopping; transformation angle exists (before/after posture).",
+        "emotional_triggers": [
+          "self-improvement",
+          "transformation"
+        ],
+        "relevant_subcultures": [
+          "#wellness",
+          "#deskjob"
+        ],
+        "impulse_buy_rationale": "Some demand (4.2k orders) and a self-improvement hook, but flat trends, short-lived ads and weak ratings temper the case.",
+        "virality_score": 61
+      },
+      "realist": {
+        "logistical_risks": [
+          "Sizing varies widely across suppliers",
+          "Electronic module adds failure and battery-shipping complications"
+        ],
+        "quality_concerns": [
+          "9 quality hits: sizing and vibration motor failures"
+        ],
+        "market_saturation_assessment": "180 similar listings.",
+        "estimated_return_rate_risk": "high - sizing and DOA module complaints",
+        "brand_risk_score": 72
+      },
+      "feasibility": {
+        "verdict": "moderate",
+        "reasoning": "Apparel-like silhouette is fine, but the vibration module and straps need consistent depiction.",
+        "has_complex_mechanical_parts": true,
+        "has_specific_logos_or_text": false,
+        "is_apparel_or_silhouette_based": true,
+        "generation_difficulty_score": 45,
+        "recommended_generation_approach": "AI persona at a desk wearing the vest, real photo overlay for strap detail"
+      },
+      "verdict": {
+        "product_name": "Posture Corrector Vest with Vibration Alerts",
+        "category": "Health & Wellness",
+        "hype_potential_analysis": "Weak: functional product with mediocre ratings, flat interest and many quality complaints.",
+        "ai_content_feasibility": "Moderate: apparel-style but with an electronic module.",
+        "red_flags": [
+          "High return risk: sizing + motor failures (9 hits)",
+          "Weak 3.9 rating",
+          "Battery/electronics shipping complexity"
+        ],
+        "marketing_angles": [
+          {
+            "platform": "tiktok",
+            "ai_video_prompt": "Desk worker slouches, vest buzzes, posture corrects -- simple before/after.",
+            "persona_suggestion": "Remote-work wellness creator"
+          }
+        ],
+        "confidence_score": 58,
+        "component_scores": null
+      }
+    },
+    "Pocket Thermal Label Printer": {
+      "trend_brief": "Pocket thermal label printer: ~1.5k orders, rating 4.1 over 310 reviews, Trends -4% (declining). 0 of 2 matching Meta ads still active; longest ran 15 days. 75 similar listings. Complaint scan: 5 quality hits (app pairing, paper jams).",
+      "forecast": {
+        "aesthetic_appeal": "Neat organizing content exists, but a gadget with paper and an app is visually dull.",
+        "emotional_triggers": [
+          "organization satisfaction"
+        ],
+        "relevant_subcultures": [
+          "#organizewithme"
+        ],
+        "impulse_buy_rationale": "Low order count, declining interest and no active ads -- aesthetic fit alone does not justify a high score.",
+        "virality_score": 55
+      },
+      "realist": {
+        "logistical_risks": [
+          "Bluetooth/app pairing issues",
+          "Consumable (label rolls) logistics"
+        ],
+        "quality_concerns": [
+          "5 quality hits: paper jams, app pairing"
+        ],
+        "market_saturation_assessment": "75 similar listings.",
+        "estimated_return_rate_risk": "medium-high",
+        "brand_risk_score": 60
+      },
+      "feasibility": {
+        "verdict": "rejected",
+        "reasoning": "Moving paper feed, printed readable text on labels and an app UI are exactly what AI video models mangle; a static overlay would still need legible printed text.",
+        "has_complex_mechanical_parts": true,
+        "has_specific_logos_or_text": true,
+        "is_apparel_or_silhouette_based": false,
+        "generation_difficulty_score": 86,
+        "recommended_generation_approach": "Not recommended; at best a static real-footage edit instead of AI generation"
+      },
+      "verdict": {
+        "product_name": "Pocket Thermal Label Printer",
+        "category": "Consumer Electronics",
+        "hype_potential_analysis": "Low demand evidence and poor visual hook; the committee does not see viral potential.",
+        "ai_content_feasibility": "Very hard: mechanical paper feed and readable label text.",
+        "red_flags": [
+          "AI generation likely to fail (mechanics + text)",
+          "Declining Trends, no active ads",
+          "App pairing complaints"
+        ],
+        "marketing_angles": [
+          {
+            "platform": "tiktok",
+            "ai_video_prompt": "Static desk-organizing montage using real footage only.",
+            "persona_suggestion": "Organization hobbyist"
+          }
+        ],
+        "confidence_score": 41,
+        "component_scores": null
+      }
+    }
+  }
+}

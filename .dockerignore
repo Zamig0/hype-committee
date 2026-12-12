@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+*.db
+.env
+webapp/products.json
+winners.txt
+scrape_debug
+tests
+docs

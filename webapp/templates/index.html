@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hype Signal Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if data.demo %}
+<div class="demo-banner mono">DEMO MODE — sample data and pre-written LLM answers. This is not real market data.</div>
+{% endif %}
+
+<header class="scanhead">
+  <div class="scanhead__sweep" aria-hidden="true"></div>
+  <div class="scanhead__inner">
+    <div class="scanhead__top">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="mono label">HYPE COMMITTEE // LIVE FEED</span>
+    </div>
+    <h1 class="scanhead__title">Hype Signal Board</h1>
+    <p class="scanhead__sub">Products approved by the AI committee with a high confidence score — ready to test, with reasoning.</p>
+
+    <div class="scanhead__stats mono">
+      <div class="stat">
+        <span class="stat__value">{{ data.total_winners }}</span>
+        <span class="stat__label">Signals Caught</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value">{{ data.total_scanned }}</span>
+        <span class="stat__label">Products Scanned</span>
+      </div>
+      <div class="stat">
+        <span class="stat__value">{{ data.threshold or 80 }}+</span>
+        <span class="stat__label">Threshold</span>
+      </div>
+      <div class="stat stat--time">
+        <span class="stat__value">
+          {% if data.generated_at %}{{ data.generated_at.split('T')[0] }}{% else %}—{% endif %}
+        </span>
+        <span class="stat__label">Last Scan</span>
+      </div>
+      {% if data.run_totals and data.run_totals.calls %}
+      <div class="stat stat--usage">
+        <span class="stat__value">{{ data.run_totals.calls }}</span>
+        <span class="stat__label">
+          LLM calls{% if data.run_totals.tokens_reported %} · {{ data.run_totals.total_tokens }} tokens{% endif %}
+          {% if data.run_totals.est_cost_usd is not none %} · ~${{ data.run_totals.est_cost_usd }}{% endif %}
+        </span>
+      </div>
+      {% endif %}
+      {% if data.calibration %}
+      <div class="stat stat--calibration">
+        <span class="stat__value">
+          {% if data.calibration.hit_rate_pct is not none %}%{{ data.calibration.hit_rate_pct }}{% else %}—{% endif %}
+        </span>
+        <span class="stat__label">
+          Hit Rate ({{ data.calibration.tested_count }} tests)
+          {% if not data.calibration.reliable %}<br><em>too little data, not reliable</em>{% endif %}
+        </span>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<main class="board">
+  {% if data.products|length == 0 %}
+  <div class="empty">
+    <div class="empty__radar" aria-hidden="true"></div>
+    <h2>No signals yet</h2>
+    <p>The committee has not found a product above the threshold yet, or no scan has been run.</p>
+    <code class="mono">python main.py</code>
+    <p class="empty__hint">Run it, then refresh this page.</p>
+  </div>
+  {% else %}
+
+  <div class="board__toolbar">
+    <input id="search" class="mono" type="text" placeholder="Filter by product or category…" autocomplete="off">
+    <div class="board__count mono" id="visibleCount">{{ data.products|length }} products shown</div>
+  </div>
+
+  <div class="tickets" id="tickets">
+    {% for p in data.products %}
+    <article class="ticket" data-name="{{ p.product_name|lower }}" data-category="{{ p.category|lower }}">
+      <div class="ticket__perf" aria-hidden="true"></div>
+
+      <div class="ticket__media">
+        {% if p.image_url %}
+        <img src="{{ p.image_url }}" alt="{{ p.product_name }}" loading="lazy" onerror="this.parentElement.classList.add('ticket__media--broken')">
+        {% else %}
+        <div class="ticket__noimg mono">NO IMG</div>
+        {% endif %}
+      </div>
+
+      <div class="ticket__main">
+      <div class="ticket__body">
+        <div class="ticket__headrow">
+          <div>
+            <span class="eyebrow mono">{{ p.category }}</span>
+            <h2 class="ticket__title">{{ p.product_name }}</h2>
+          </div>
+          <div class="dial" style="--score: {{ p.confidence_score }};">
+            <div class="dial__ring"></div>
+            <div class="dial__value mono">{{ p.confidence_score }}</div>
+          </div>
+        </div>
+
+        <div class="ticket__meta mono">
+          {% if p.price_usd %}<span class="price">${{ "%.2f"|format(p.price_usd) }}</span>{% endif %}
+          {% if p.buy_url and p.buy_url != "No link" %}
+          <a class="buybtn" href="{{ p.buy_url }}" target="_blank" rel="noopener">Open product →</a>
+          {% endif %}
+        </div>
+
+        <div class="badgerow mono">
+          {% if p.total_orders_sold %}
+          <span class="badge badge--neutral">{{ p.total_orders_sold }} orders</span>
+          {% endif %}
+          {% if p.similar_listings_count %}
+          <span class="badge badge--neutral">{{ p.similar_listings_count }} similar listings</span>
+          {% endif %}
+          {% if p.meta_ads and p.meta_ads.active %}
+          <span class="badge badge--lime" title="{{ p.meta_ads.active }} active ads in the Meta Ad Library, longest running {{ p.meta_ads.longest_running_days }} days">
+            📣 {{ p.meta_ads.active }} active ads ({{ p.meta_ads.longest_running_days }}d)
+          </span>
+          {% endif %}
+          {% if p.margin_estimate %}
+          <span class="badge badge--{{ 'lime' if p.margin_estimate.viability_label == 'healthy' else ('coral' if p.margin_estimate.viability_label == 'risky' else 'neutral') }}"
+                title="{{ p.margin_estimate.note }}">
+            💰 ~${{ p.margin_estimate.estimated_margin_usd }} margin ({{ p.margin_estimate.estimated_margin_pct }}%)
+          </span>
+          {% endif %}
+          {% if p.from_cache %}
+          <span class="badge badge--neutral" title="Already evaluated recently; the LLM was not called again">♻ from cache</span>
+          {% elif p.usage %}
+          <span class="badge badge--neutral" title="LLM usage per product (per-agent breakdown is in products.json)">
+            ⏱ {{ "%.1f"|format(p.usage.wall_time_s or 0) }}s · {{ p.usage.calls }} calls{% if p.usage.tokens_reported %} · {{ p.usage.total_tokens }} tokens{% endif %}{% if p.usage.est_cost_usd is not none %} · ~${{ p.usage.est_cost_usd }}{% endif %}
+          </span>
+          {% endif %}
+        </div>
+
+        <section class="block">
+          <h3 class="block__label">Why It Was Picked</h3>
+          <p>{{ p.hype_potential_analysis }}</p>
+        </section>
+
+        <section class="block block--teal">
+          <h3 class="block__label">AI Content Feasibility</h3>
+          <p>{{ p.ai_content_feasibility }}</p>
+        </section>
+
+        {% if p.red_flags %}
+        <section class="block block--coral">
+          <h3 class="block__label">Watch Out For</h3>
+          <ul>
+            {% for flag in p.red_flags %}<li>{{ flag }}</li>{% endfor %}
+          </ul>
+        </section>
+        {% endif %}
+
+        {% if p.marketing_angles %}
+        <section class="block">
+          <h3 class="block__label">Ready-to-Shoot Video Ideas</h3>
+          <div class="angles">
+            {% for a in p.marketing_angles %}
+            <div class="angle">
+              <div class="angle__head mono">
+                <span class="angle__platform">{{ a.platform }}</span>
+                <span class="angle__persona">{{ a.persona_suggestion }}</span>
+              </div>
+              <p class="angle__prompt">{{ a.ai_video_prompt }}</p>
+              <button class="copybtn mono" data-copy="{{ a.ai_video_prompt }}">Copy prompt</button>
+            </div>
+            {% endfor %}
+          </div>
+        </section>
+        {% endif %}
+      </div>
+
+      <div class="outcome-row mono" data-history-id="{{ p.history_id }}">
+        <span class="outcome-label">Tested it?</span>
+        <button class="outcome-btn {{ 'active' if p.outcome == 'sold_well' }}" data-outcome="sold_well">✅ Sold</button>
+        <button class="outcome-btn {{ 'active' if p.outcome == 'sold_poorly' }}" data-outcome="sold_poorly">❌ Did not sell</button>
+        <span class="outcome-status"></span>
+      </div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% endif %}
+</main>
+
+<footer class="footer mono">
+  Hype Dropshipping Committee — auto-generated; verify every purchase decision with your own judgment.
+</footer>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

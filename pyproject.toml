@@ -1,0 +1,24 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+extend-exclude = ["scrape_debug"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+ignore = [
+    "E501",  # long lines (prompts, strings)
+    "B008",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["agents", "baseline", "config", "conftest", "dashboard", "data_sources", "evaluate",
+                     "history", "llm", "main", "margin", "meta_ads", "metrics", "models", "orchestrator",
+                     "prompts", "replay"]
+
+[tool.ruff.lint.per-file-ignores]
+"webapp/app.py" = ["E402"]   # sys.path is adjusted before importing history
+"tests/*" = ["B011"]
