@@ -59,11 +59,13 @@ class FakeLLM(LLMClient):
     def __init__(self, fail_first=None):
         super().__init__(model="fake-model")
         self.calls = []
+        self.contents = []   # every user message sent, in order
         self._fail_left = dict(fail_first or {})
 
     def _send(self, system_prompt, content, schema_model, image=None):
         name = schema_model.__name__
         self.calls.append(name)
+        self.contents.append(content)
         if self._fail_left.get(name, 0) > 0:
             self._fail_left[name] -= 1
             return Reply(text="not json at all", input_tokens=100, output_tokens=20)
@@ -71,6 +73,7 @@ class FakeLLM(LLMClient):
 
     def _send_text(self, system_prompt, content, max_tokens):
         self.calls.append("text")
+        self.contents.append(content)
         return Reply(text="A short factual brief.", input_tokens=60, output_tokens=30)
 
 

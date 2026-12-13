@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Optional
 
+from agents._common import product_block
 from llm import LLMClient
 from metrics import RunMetrics
 from models import HypeForecast, RawProductData
@@ -21,7 +22,7 @@ class HypeForecasterAgent:
     ) -> HypeForecast:
         user_content = (
             f"TREND BRIEF:\n{trend_brief}\n\n"
-            f"RAW PRODUCT DATA:\n{raw.model_dump_json(indent=2)}\n\n"
+            f"RAW PRODUCT DATA:\n{product_block(raw)}\n\n"
             "Make your case for this product's hype/virality potential."
         )
         return self.llm.structured_call(

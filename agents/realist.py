@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Optional
 
+from agents._common import product_block
 from llm import LLMClient
 from metrics import RunMetrics
 from models import RawProductData, RealistReport
@@ -21,7 +22,7 @@ class RealistAgent:
     ) -> RealistReport:
         user_content = (
             f"TREND BRIEF:\n{trend_brief}\n\n"
-            f"RAW PRODUCT DATA:\n{raw.model_dump_json(indent=2)}\n\n"
+            f"RAW PRODUCT DATA:\n{product_block(raw)}\n\n"
             "Make your case against this product. Find every real risk you can."
         )
         return self.llm.structured_call(

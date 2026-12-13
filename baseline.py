@@ -11,6 +11,7 @@ from typing import Optional
 
 from pydantic import BaseModel, Field
 
+from agents._common import product_block
 from llm import LLMClient
 from metrics import RunMetrics
 from models import FlexibleStr, RawProductData
@@ -30,7 +31,7 @@ class SinglePromptBaseline:
 
     def run(self, raw: RawProductData, meter: Optional[RunMetrics] = None) -> SinglePromptVerdict:
         user_content = (
-            f"RAW PRODUCT DATA:\n{raw.model_dump_json(indent=2)}\n\n"
+            f"RAW PRODUCT DATA:\n{product_block(raw)}\n\n"
             "Evaluate this product and return your confidence_score and rationale."
         )
         return self.llm.structured_call(

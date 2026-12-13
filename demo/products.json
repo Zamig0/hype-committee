@@ -5,7 +5,7 @@
     "category": "Home Decor / Ambient Lighting",
     "description": "Soft cloud-shaped silicone night lamp, 16 RGB colors, USB-C rechargeable, remote included.",
     "price_usd": 6.1,
-    "supplier_cost_usd": 6.1,
+    "supplier_cost_usd": null,
     "image_urls": [
       "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMC40IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNmQ1ZGZjIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMzljNmU4Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTIwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMjApIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iNjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4yOCkiLz4KPC9zdmc+"
     ],
@@ -46,7 +46,7 @@
     "category": "Jewelry & Accessories",
     "description": "Three-piece layered necklace set with freshwater-style glass pearls and gold-tone chain.",
     "price_usd": 3.2,
-    "supplier_cost_usd": 3.2,
+    "supplier_cost_usd": null,
     "image_urls": [
       "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMC40IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZjJhNjVhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZDE0OTViIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTIwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMjApIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iNjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4yOCkiLz4KPC9zdmc+"
     ],
@@ -86,7 +86,7 @@
     "category": "Home Decor / Ambient Lighting",
     "description": "Rotating 16-color sunset/rainbow projection lamp with remote and tripod stand.",
     "price_usd": 7.8,
-    "supplier_cost_usd": 7.8,
+    "supplier_cost_usd": null,
     "image_urls": [
       "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMC40IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmY3YTQ1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2IyZmY3Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTIwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMjApIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iNjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4yOCkiLz4KPC9zdmc+"
     ],
@@ -127,7 +127,7 @@
     "category": "Beauty & Health",
     "description": "Soft silicone scalp massager brush with cat-ear handle for shampooing and relaxation.",
     "price_usd": 1.9,
-    "supplier_cost_usd": 1.9,
+    "supplier_cost_usd": null,
     "image_urls": [
       "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMC40IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjMmVjNGI2Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY5ZjFjIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTIwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMjApIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iNjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4yOCkiLz4KPC9zdmc+"
     ],
@@ -167,7 +167,7 @@
     "category": "Phone Accessories",
     "description": "Magnetic detachable phone charm chain with beads and a metal clasp.",
     "price_usd": 2.4,
-    "supplier_cost_usd": 2.4,
+    "supplier_cost_usd": null,
     "image_urls": [
       "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMC40IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNDM2MWVlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNGNjOWYwIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTIwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMjApIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iNjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4yOCkiLz4KPC9zdmc+"
     ],
@@ -196,7 +196,7 @@
     "category": "Health & Wellness",
     "description": "Adjustable posture corrector vest with a vibration reminder module.",
     "price_usd": 11.5,
-    "supplier_cost_usd": 11.5,
+    "supplier_cost_usd": null,
     "image_urls": [
       "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMC40IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjOGQ5OWFlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmIyZDQyIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTIwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMjApIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iNjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4yOCkiLz4KPC9zdmc+"
     ],
@@ -237,7 +237,7 @@
     "category": "Consumer Electronics",
     "description": "Portable Bluetooth thermal label printer with app, supports multiple label widths.",
     "price_usd": 18.9,
-    "supplier_cost_usd": 18.9,
+    "supplier_cost_usd": null,
     "image_urls": [
       "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMC40IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjNDk1MDU3Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMjEyNTI5Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTIwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMjApIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iNjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4yOCkiLz4KPC9zdmc+"
     ],
@@ -271,5 +271,75 @@
     "meta_ads_longest_running_days": 15,
     "discovered_at": "2026-01-01T00:00:00+00:00",
     "notes": "https://example.com/demo/pocket-thermal-label-printer"
+  },
+  {
+    "product_name": "Glow-in-the-Dark Phone Case Sticker Pack",
+    "source_platform": "aliexpress",
+    "category": "Phone Accessories",
+    "description": "Pack of glow-in-the-dark stickers for phone cases.",
+    "price_usd": 1.2,
+    "supplier_cost_usd": null,
+    "image_urls": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMC40IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjN2Y1YWYwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMmNiNjdkIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTIwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMjApIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iNjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4yOCkiLz4KPC9zdmc+"
+    ],
+    "social_engagement": [],
+    "review_summaries": [
+      {
+        "source": "aliexpress",
+        "average_rating": 3.3,
+        "review_count": 940,
+        "top_positive_snippet": null,
+        "top_negative_snippet": null
+      }
+    ],
+    "total_orders_sold": 2600,
+    "similar_listings_count": 240,
+    "complaint_signal_counts": {
+      "quality_issues": 7,
+      "shipping_issues": 2
+    },
+    "meta_ads_found": null,
+    "meta_ads_active": null,
+    "meta_ads_longest_running_days": null,
+    "discovered_at": "2026-01-01T00:00:00+00:00",
+    "notes": "https://example.com/demo/glow-in-the-dark-phone-case-sticker-pack"
+  },
+  {
+    "product_name": "Mini Desktop Fan USB Rechargeable",
+    "source_platform": "aliexpress",
+    "category": "Consumer Electronics",
+    "description": "Small rechargeable desk fan with three speeds.",
+    "price_usd": 3.9,
+    "supplier_cost_usd": null,
+    "image_urls": [
+      "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNDAwIDQwMCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMC40IiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjM2E4NmZmIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjODMzOGVjIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2cpIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iMTIwIiBmaWxsPSJyZ2JhKDI1NSwyNTUsMjU1LDAuMjApIi8+CjxjaXJjbGUgY3g9IjIwMCIgY3k9IjIwMCIgcj0iNjQiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsMC4yOCkiLz4KPC9zdmc+"
+    ],
+    "social_engagement": [
+      {
+        "platform": "google_trends",
+        "hashtag_or_tag": "Mini Desktop Fan USB Rechargeable",
+        "view_count": null,
+        "like_count": null,
+        "post_count": null,
+        "growth_rate_7d_pct": -31.0
+      }
+    ],
+    "review_summaries": [
+      {
+        "source": "aliexpress",
+        "average_rating": 4.5,
+        "review_count": 12800,
+        "top_positive_snippet": null,
+        "top_negative_snippet": null
+      }
+    ],
+    "total_orders_sold": 52000,
+    "similar_listings_count": 1480,
+    "complaint_signal_counts": null,
+    "meta_ads_found": 40,
+    "meta_ads_active": 22,
+    "meta_ads_longest_running_days": 310,
+    "discovered_at": "2026-01-01T00:00:00+00:00",
+    "notes": "https://example.com/demo/mini-desktop-fan-usb-rechargeable"
   }
 ]

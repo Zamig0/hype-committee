@@ -3,6 +3,7 @@ from __future__ import annotations
 import logging
 from typing import Optional
 
+from agents._common import product_block
 from llm import LLMClient, fetch_image_as_base64
 from metrics import RunMetrics
 from models import AIContentFeasibility, RawProductData
@@ -18,7 +19,9 @@ class AIMatchmakerAgent:
 
     # Rough, name-based guess at vision support. Override with force_vision=True
     # if your model supports images but isn't matched here.
-    _VISION_MODEL_HINTS = ("vision", "-vl", "vl-", "llava", "gpt-4o", "gpt-4-turbo", "claude")
+    _VISION_MODEL_HINTS = (
+        "vision", "vl", "llava", "gpt-4o", "gpt-4-turbo", "claude", "gemini", "gemma3", "gemma4", "gemma-3", "gemma-4",
+    )
 
     def __init__(self, llm: LLMClient, force_vision: Optional[bool] = None):
         self.llm = llm
@@ -37,7 +40,7 @@ class AIMatchmakerAgent:
 
     def run(self, raw: RawProductData, meter: Optional[RunMetrics] = None) -> AIContentFeasibility:
         user_content = (
-            f"RAW PRODUCT DATA:\n{raw.model_dump_json(indent=2)}\n\n"
+            f"RAW PRODUCT DATA:\n{product_block(raw)}\n\n"
             "Assess how feasible it is for current AI image/video generators "
             "to consistently depict an AI persona using this product."
         )

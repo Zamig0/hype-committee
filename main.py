@@ -12,6 +12,7 @@ Entry point for the Hype Dropshipping Evaluation Committee.
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import json
 import logging
 import os
@@ -25,6 +26,7 @@ from data_sources import StaticJSONDataSource
 from llm import make_llm
 from models import CommitteeVerdict, RawProductData
 from orchestrator import CommitteeRunResult, HypeDropshippingCommittee
+from prescreen import apply_prescreen
 
 logger = logging.getLogger("hype_committee")
 
@@ -36,9 +38,13 @@ def parse_args(argv=None) -> argparse.Namespace:
                         "no network. Uses a separate demo database.")
     p.add_argument("--input", type=str, default=None,
                    help="Path to a JSON file of candidate products (list of RawProductData)")
-    p.add_argument("--backend", choices=["anthropic", "local"], default="anthropic",
+    p.add_argument("--backend", choices=["anthropic", "local", "gemini"], default="anthropic",
                    help="'anthropic' = Claude API; 'local' = any OpenAI-compatible server "
-                        "(Ollama, llama.cpp, vLLM, LM Studio, ...)")
+                        "(Ollama, llama.cpp, vLLM, LM Studio, ...); 'gemini' = Google Gemini API "
+                        "(needs GEMINI_API_KEY and --model; has a rate-limited free tier)")
+    p.add_argument("--workers", type=int, default=None, metavar="N",
+                   help="Products evaluated in parallel (default 4; 1 with --backend gemini so the "
+                        "free tier's rate limits are respected)")
     p.add_argument("--model", type=str, default=None,
                    help="Model for the text agents (default from config: Claude Sonnet / llama3.1)")
     p.add_argument("--vision-model", type=str, default=None,
@@ -47,6 +53,12 @@ def parse_args(argv=None) -> argparse.Namespace:
                         "name suggests vision support.")
     p.add_argument("--base-url", type=str, default=None,
                    help="OpenAI-compatible base URL (only with --backend local)")
+    p.add_argument("--top", type=int, default=None, metavar="N",
+                   help="Keep only the N best-scoring products on the shortlist (the rest are "
+                        "listed as eliminated). Default: every product at/above the threshold.")
+    p.add_argument("--no-prescreen", action="store_true",
+                   help="Disable the cheap rule-based pre-screen and send every candidate "
+                        "through the LLM committee")
     p.add_argument("--max-per-category", type=int, default=15,
                    help="Max raw candidates taken per category BEFORE the gatekeeper filter")
     p.add_argument("--max-detail-fetches", type=int, default=25,
@@ -100,14 +112,18 @@ def fetch_products(args: argparse.Namespace, cfg: Config, llm) -> List[RawProduc
 
 def split_cached(
     products: List[RawProductData], dedup_days: int
-) -> Tuple[List[RawProductData], List[Tuple[CommitteeRunResult, int, str]]]:
-    """Dedup: products evaluated within `dedup_days` reuse the stored verdict
-    instead of re-running the whole committee."""
-    to_evaluate: List[RawProductData] = []
+) -> Tuple[List[RawProductData], List[Tuple[CommitteeRunResult, int, str]], Dict[str, dict]]:
+    """Dedup: products evaluated by the committee within `dedup_days` reuse the
+    stored verdict instead of re-running it. Recent pre-screen rejections are
+    returned separately (by name) so a rerun doesn't insert duplicate history rows."""
+    to_check: List[RawProductData] = []
     cached: List[Tuple[CommitteeRunResult, int, str]] = []
+    recent_prescreen: Dict[str, dict] = {}
     for p in products:
         row = history.find_recent_evaluation(p.product_name, within_days=dedup_days)
-        if row and row.get("verdict_json"):
+        if row and (row.get("stage") or "committee") == "prescreen":
+            recent_prescreen[p.product_name] = row
+        elif row and row.get("verdict_json"):
             try:
                 verdict = CommitteeVerdict.model_validate_json(row["verdict_json"])
                 cached.append((
@@ -123,8 +139,8 @@ def split_cached(
                 continue
             except Exception:
                 pass  # corrupt record -> re-evaluate
-        to_evaluate.append(p)
-    return to_evaluate, cached
+        to_check.append(p)
+    return to_check, cached, recent_prescreen
 
 
 def write_winners_txt(winners: List[CommitteeRunResult], path: str = "winners.txt") -> None:
@@ -155,10 +171,14 @@ def main(argv=None) -> int:
         print("DEMO MODE: bundled SAMPLE data + replayed (hand-written) LLM answers. "
               "Nothing here is real market data.")
     else:
-        llm = make_llm(args.backend, args.model, args.base_url)
-        vision_llm = (
-            make_llm(args.backend, args.vision_model, args.base_url) if args.vision_model else None
-        )
+        try:
+            llm = make_llm(args.backend, args.model, args.base_url)
+            vision_llm = (
+                make_llm(args.backend, args.vision_model, args.base_url) if args.vision_model else None
+            )
+        except ValueError as e:
+            print(f"ERROR: {e}")
+            return 1
 
     committee = HypeDropshippingCommittee(llm=llm, vision_llm=vision_llm)
     history.init_db()
@@ -168,13 +188,25 @@ def main(argv=None) -> int:
         print("No products found. Check your input / scraper setup or try --demo.")
         return 1
 
-    to_evaluate, cached = split_cached(products, cfg.dedup_days)
-    new_results = committee.evaluate_batch(to_evaluate) if to_evaluate else []
+    if args.no_prescreen:
+        cfg = dataclasses.replace(cfg, prescreen_enabled=False)
+
+    to_check, cached, recent_prescreen = split_cached(products, cfg.dedup_days)
+
+    # Stage 1: cheap rule-based pre-screen (no LLM)
+    to_evaluate, rejected = apply_prescreen(to_check, cfg)
+    if rejected:
+        print(f"Pre-screen: {len(rejected)} of {len(to_check)} candidates eliminated by hard rules "
+              f"(no LLM time spent on them).")
+
+    # Stage 2: LLM committee on the survivors
+    workers = args.workers or (1 if args.backend == "gemini" else None)
+    new_results = committee.evaluate_batch(to_evaluate, max_workers=workers) if to_evaluate else []
 
     failed = len(to_evaluate) - len(new_results)
     if failed:
         print(f"WARNING: {failed} of {len(to_evaluate)} products failed to evaluate (see errors above).")
-    if not cached and not new_results:
+    if to_evaluate and not cached and not new_results:
         print("ERROR: no product was evaluated successfully. "
               "Existing dashboard data was left unchanged.")
         return 2
@@ -195,12 +227,33 @@ def main(argv=None) -> int:
             usage_json=json.dumps(r.metrics) if r.metrics else None,
         )
 
+    # Pre-screened products are stored too, so you can mark one "sold well" if you
+    # tried it anyway -- that is how the eliminator's misses get measured.
+    prescreened = []
+    for raw, reasons in rejected:
+        texts = [r.reason for r in reasons]
+        prescreened.append((raw, texts))
+        row = recent_prescreen.get(raw.product_name)
+        if row:
+            history_ids[raw.product_name] = row["id"]
+            outcomes[raw.product_name] = row.get("outcome", "untested")
+        else:
+            history_ids[raw.product_name] = history.save_evaluation(
+                product_name=raw.product_name, category=raw.category,
+                price_usd=raw.price_usd, buy_url=raw.notes,
+                confidence_score=0, hype_potential_analysis="", verdict_json=None,
+                raw_json=raw.model_dump_json(), stage="prescreen",
+                reject_reasons=json.dumps(texts),
+            )
+
     results = [r for r, _, _ in cached] + new_results
     lookup = {p.product_name: p for p in products}
     payload = dashboard.build_payload(
         results, lookup, history_ids, outcomes,
         threshold=cfg.winner_threshold,
         calibration=history.get_calibration_stats(),
+        prescreened=prescreened,
+        top_n=args.top,
         demo=args.demo,
     )
 
@@ -208,12 +261,18 @@ def main(argv=None) -> int:
     with open(cfg.dashboard_path, "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
 
-    winners = [r for r in results if r.verdict.confidence_score >= cfg.winner_threshold]
+    shortlisted_names = {p["product_name"] for p in payload["products"]}
+    winners = sorted(
+        (r for r in results if r.verdict.product_name in shortlisted_names),
+        key=lambda r: -r.verdict.confidence_score,
+    )
     if not args.demo:
         write_winners_txt(winners)
 
-    t = payload["run_totals"]
-    print(f"\nDone. {len(winners)} of {len(results)} products scored >= {cfg.winner_threshold}.")
+    fn, t = payload["funnel"], payload["run_totals"]
+    print(f"\nDone. Funnel: {fn['scanned']} scanned -> {fn['prescreened_out']} pre-screened out "
+          f"-> {fn['evaluated']} evaluated -> {fn['shortlisted']} shortlisted "
+          f"(threshold {cfg.winner_threshold}" + (f", top {args.top}" if args.top else "") + ").")
     print(f"LLM usage this run: {t['calls']} calls"
           + (f", {t['total_tokens']} tokens" if t["tokens_reported"] else "")
           + f", {t['wall_time_s']}s of committee time ({len(new_results)} new, {len(cached)} cached).")

@@ -232,7 +232,8 @@ def _auc_cell(s: dict) -> str:
 
 def render_markdown(committee: dict, baseline: Optional[dict], diff: Optional[dict],
                     usage_c: Optional[dict], usage_b: Optional[dict],
-                    n_total: int, n_paired: int, synthetic: bool, thr: int) -> str:
+                    n_total: int, n_paired: int, synthetic: bool, thr: int,
+                    missed: Optional[dict] = None) -> str:
     L: List[str] = ["# Evaluation results", ""]
     if synthetic:
         L += ["> **SYNTHETIC DATA.** Generated only to exercise this script. "
@@ -287,6 +288,14 @@ def render_markdown(committee: dict, baseline: Optional[dict], diff: Optional[di
                  "are cost without proven benefit -- report that honestly.")
         L.append("")
 
+    if missed and missed.get("eliminated_tested"):
+        L += ["## Did the eliminator miss good products?", "",
+              f"Of the products it eliminated (pre-screen rules or a committee score below {thr}) "
+              f"that you tested anyway, **{missed['eliminated_sold_well']} of "
+              f"{missed['eliminated_tested']}** sold well.",
+              "Those are its false negatives. A high share means the thresholds are too strict. "
+              "Eliminated products are only tested when someone chooses to, so this is a lower bound.", ""]
+
     L += ["## Caveats", "",
           "- Labels are self-reported sales outcomes from a few test runs, not a controlled experiment.",
           "- Products you chose to test were probably already high-scored (selection bias): "
@@ -304,7 +313,7 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser(description="Evaluate committee scores against real outcomes")
     p.add_argument("--db", default=None, help="History database path (default: configured one)")
     p.add_argument("--baseline", action="store_true", help="Also run the single-prompt ablation (costs LLM calls)")
-    p.add_argument("--backend", choices=["anthropic", "local"], default="anthropic")
+    p.add_argument("--backend", choices=["anthropic", "local", "gemini"], default="anthropic")
     p.add_argument("--model", default=None)
     p.add_argument("--base-url", default=None)
     p.add_argument("--out", default=None, help="Write the Markdown report to this file")
@@ -320,7 +329,7 @@ def main(argv=None) -> int:
         if args.db:
             history.set_db_path(args.db)
         history.init_db()
-        rows = history.list_labeled()
+        rows = history.list_labeled(committee_only=True)
         if not rows:
             print("No labeled products yet. Mark products 'Sold' / 'Didn't sell' in the dashboard first.")
             return 1
@@ -348,8 +357,10 @@ def main(argv=None) -> int:
         usage_b = avg_usage([{"usage_json": json.dumps(baseline_scores[r["id"]]["usage"])} for r in paired])
         committee = committee_paired  # fair comparison: same products in both columns
 
+    missed = None if args.synthetic else history.get_calibration_stats()
     report = render_markdown(committee, baseline, diff, usage_c, usage_b,
-                             n_total=len(rows), n_paired=n_paired, synthetic=args.synthetic, thr=thr)
+                             n_total=len(rows), n_paired=n_paired, synthetic=args.synthetic, thr=thr,
+                             missed=missed)
     print(report)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as f:

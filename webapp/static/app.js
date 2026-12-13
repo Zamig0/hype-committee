@@ -4,6 +4,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const searchInput = document.getElementById("search");
   const tickets = Array.from(document.querySelectorAll(".ticket"));
+  const eliminated = Array.from(document.querySelectorAll(".elim"));
   const countEl = document.getElementById("visibleCount");
 
   if (searchInput) {
@@ -17,6 +18,10 @@ document.addEventListener("DOMContentLoaded", () => {
           t.dataset.category.includes(q);
         t.style.display = matches ? "" : "none";
         if (matches) visible += 1;
+      });
+      eliminated.forEach((e) => {
+        const matches = !q || e.dataset.name.includes(q) || e.dataset.category.includes(q);
+        e.style.display = matches ? "" : "none";
       });
       if (countEl) countEl.textContent = `${visible} products shown`;
     });

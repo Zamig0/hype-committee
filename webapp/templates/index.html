@@ -22,12 +22,12 @@
       <span class="mono label">HYPE COMMITTEE // LIVE FEED</span>
     </div>
     <h1 class="scanhead__title">Hype Signal Board</h1>
-    <p class="scanhead__sub">Products approved by the AI committee with a high confidence score — ready to test, with reasoning.</p>
+    <p class="scanhead__sub">A ranked shortlist: every candidate was screened, scored by the AI committee and only the best are kept — with the reasons, and with the eliminated ones listed below.</p>
 
     <div class="scanhead__stats mono">
       <div class="stat">
         <span class="stat__value">{{ data.total_winners }}</span>
-        <span class="stat__label">Signals Caught</span>
+        <span class="stat__label">Shortlisted</span>
       </div>
       <div class="stat">
         <span class="stat__value">{{ data.total_scanned }}</span>
@@ -64,6 +64,22 @@
       </div>
       {% endif %}
     </div>
+
+    {% if data.funnel %}
+    <p class="funnel mono">
+      {{ data.funnel.scanned }} scanned
+      <span class="funnel__arrow">→</span> {{ data.funnel.prescreened_out }} pre-screened out
+      <span class="funnel__arrow">→</span> {{ data.funnel.evaluated }} evaluated by the committee
+      <span class="funnel__arrow">→</span> <strong>{{ data.funnel.shortlisted }} shortlisted</strong>
+      {% if data.top_n %}<span class="funnel__note">(top {{ data.top_n }})</span>{% endif %}
+    </p>
+    {% endif %}
+    {% if data.calibration and data.calibration.eliminated_tested %}
+    <p class="funnel mono">
+      Missed winners: {{ data.calibration.eliminated_sold_well }} of {{ data.calibration.eliminated_tested }}
+      eliminated products you tried anyway sold well.
+    </p>
+    {% endif %}
   </div>
 </header>
 
@@ -72,7 +88,7 @@
   <div class="empty">
     <div class="empty__radar" aria-hidden="true"></div>
     <h2>No signals yet</h2>
-    <p>The committee has not found a product above the threshold yet, or no scan has been run.</p>
+    <p>No product made the shortlist yet, or no scan has been run.{% if data.eliminated %} See the eliminated products below.{% endif %}</p>
     <code class="mono">python main.py</code>
     <p class="empty__hint">Run it, then refresh this page.</p>
   </div>
@@ -100,7 +116,7 @@
       <div class="ticket__body">
         <div class="ticket__headrow">
           <div>
-            <span class="eyebrow mono">{{ p.category }}</span>
+            <span class="eyebrow mono">{% if p.rank %}#{{ p.rank }} · {% endif %}{{ p.category }}</span>
             <h2 class="ticket__title">{{ p.product_name }}</h2>
           </div>
           <div class="dial" style="--score: {{ p.confidence_score }};">
@@ -191,6 +207,56 @@
     </article>
     {% endfor %}
   </div>
+  {% endif %}
+
+  {% if data.eliminated %}
+  <details class="eliminated" id="eliminated">
+    <summary class="mono">
+      Eliminated products ({{ data.eliminated|length }}) — why they did not make the shortlist
+    </summary>
+    <p class="eliminated__hint">
+      Check these for wrongly eliminated products. If you try one anyway, mark how it went:
+      that is how the eliminator's misses get measured.
+    </p>
+    <div class="elim-list">
+      {% for e in data.eliminated %}
+      <article class="elim" data-name="{{ e.product_name|lower }}" data-category="{{ e.category|lower }}">
+        <div class="elim__head">
+          <div>
+            <span class="eyebrow mono">{{ e.category }}</span>
+            <h3 class="elim__title">{{ e.product_name }}</h3>
+          </div>
+          {% if e.stage == 'prescreen' %}
+          <span class="badge badge--coral mono" title="Eliminated by cheap rules before any LLM call">Pre-screen</span>
+          {% elif e.stage == 'cutoff' %}
+          <span class="badge badge--lime mono" title="Good score, but outside the requested top N">{{ e.confidence_score }} · cutoff</span>
+          {% else %}
+          <span class="badge badge--neutral mono" title="Committee score below the threshold">Committee {{ e.confidence_score }}</span>
+          {% endif %}
+        </div>
+
+        <div class="badgerow mono">
+          {% if e.price_usd %}<span class="badge badge--neutral">${{ "%.2f"|format(e.price_usd) }}</span>{% endif %}
+          {% if e.total_orders_sold %}<span class="badge badge--neutral">{{ e.total_orders_sold }} orders</span>{% endif %}
+          {% if e.similar_listings_count %}<span class="badge badge--neutral">{{ e.similar_listings_count }} similar listings</span>{% endif %}
+          {% if e.buy_url and e.buy_url != "No link" %}<a class="badge badge--neutral" href="{{ e.buy_url }}" target="_blank" rel="noopener">open →</a>{% endif %}
+        </div>
+
+        <ul class="elim__reasons">
+          {% for r in e.reasons %}<li>{{ r }}</li>{% endfor %}
+        </ul>
+        {% if e.summary %}<p class="elim__text">{{ e.summary }}</p>{% endif %}
+
+        <div class="outcome-row mono" data-history-id="{{ e.history_id }}">
+          <span class="outcome-label">Tried it anyway?</span>
+          <button class="outcome-btn {{ 'active' if e.outcome == 'sold_well' }}" data-outcome="sold_well">✅ Sold</button>
+          <button class="outcome-btn {{ 'active' if e.outcome == 'sold_poorly' }}" data-outcome="sold_poorly">❌ Did not sell</button>
+          <span class="outcome-status"></span>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </details>
   {% endif %}
 </main>
 

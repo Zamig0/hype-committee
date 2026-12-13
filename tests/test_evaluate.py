@@ -67,3 +67,17 @@ def test_real_report_refuses_to_conclude_from_few_labels(tmp_db, capsys):
 def test_no_labels_exits_with_message(tmp_db, capsys):
     assert evaluate.main([]) == 1
     assert "No labeled products" in capsys.readouterr().out
+
+
+def test_report_separates_committee_scores_from_prescreen_misses(tmp_db, capsys):
+    import history
+    for i, outcome in enumerate(["sold_well", "sold_poorly", "sold_well"]):
+        history.update_outcome(history.save_evaluation(f"P{i}", "c", 1.0, "u", 85, "w", "{}"), outcome)
+    pre = history.save_evaluation("Rejected", "c", 1.0, "u", 0, "", None, stage="prescreen")
+    history.update_outcome(pre, "sold_well")
+
+    assert evaluate.main([]) == 0
+    out = capsys.readouterr().out
+    assert "Labeled products: **3**" in out            # the pre-screen row is not scored
+    assert "Did the eliminator miss good products?" in out
+    assert "**1 of 1** sold well" in out

@@ -381,7 +381,7 @@ class AliExpressScraperSource(DataSource):
             return SocialEngagement(
                 platform="google_trends",
                 hashtag_or_tag=keyword,
-                view_count=int(series.iloc[-1]),  # Trends'in 0-100 "ilgi" endeksi
+                view_count=int(series.iloc[-1]),  # Google Trends' 0-100 interest index
                 growth_rate_7d_pct=growth_pct,     # last-7-day average vs previous-7-day average
             )
         except Exception as e:

@@ -51,7 +51,8 @@ def test_batch_skips_failing_products_and_keeps_the_rest():
 
 
 @pytest.mark.parametrize("model, expected", [
-    ("llama3.1", False), ("llama3.2-vision", True), ("qwen2.5-vl", True), ("claude-sonnet-4-6", True),
+    ("llama3.1", False), ("llama3.2-vision", True), ("qwen2.5-vl", True), ("qwen2.5vl:latest", True),
+    ("claude-sonnet-4-6", True), ("gemini-flash", True), ("gemma4", True), ("gemma-4-26b-a4b-it", True), ("qwen2.5:7b", False),
 ])
 def test_vision_capability_is_guessed_from_model_name(model, expected):
     llm = FakeLLM()
@@ -80,3 +81,23 @@ def test_judge_output_missing_fields_that_we_fill_ourselves(raw):
     assert result.verdict.category == raw.category
     assert result.verdict.marketing_angles[0].platform == "tiktok"
     assert result.metrics["failed_attempts"] == 0
+
+
+def test_every_agent_is_told_what_the_price_field_means(raw):
+    """A live run produced a false 'fatal margin' red flag because the model read the supplier
+    cost as a retail price. Every agent that sees the raw data must get the clarification."""
+    llm = FakeLLM()
+    HypeDropshippingCommittee(llm=llm).evaluate_product(raw)
+
+    with_raw = [c for c in llm.contents if "RAW PRODUCT DATA" in c or "raw scraped product data" in c]
+    assert len(with_raw) == 4                      # trend hunter, forecaster, realist, matchmaker
+    for content in with_raw:
+        assert "NOT a retail price" in content
+        assert "rule-of-thumb calculator" in content     # margin estimate from margin.py
+
+
+def test_data_notes_skip_the_margin_line_when_there_is_no_price():
+    from agents._common import data_notes
+
+    text = data_notes(make_raw(price_usd=None))
+    assert "NOT a retail price" in text and "calculator" not in text

@@ -14,6 +14,7 @@ import base64
 import json
 import logging
 import os
+import re
 import time
 from dataclasses import dataclass
 from typing import Any, Callable, Optional, Tuple, Type, TypeVar
@@ -76,6 +77,22 @@ def fetch_image_as_base64(url: str, timeout: int = 15) -> Optional[Tuple[str, st
         return None
 
 
+class LLMRequestError(Exception):
+    """The provider rejected a request (bad model name, bad parameter, auth...).
+    Carries the provider's own error text: some OpenAI-compatible servers (Gemini)
+    return an error body the OpenAI SDK cannot parse, which would otherwise leave
+    only "Error code: 400" with no reason."""
+
+
+def _with_provider_detail(exc: Exception) -> Exception:
+    response = getattr(exc, "response", None)
+    body = getattr(response, "text", None)
+    if not body:
+        return exc
+    status = getattr(response, "status_code", "?")
+    return LLMRequestError(f"{type(exc).__name__} (HTTP {status}): {str(body).strip()[:800]}")
+
+
 @dataclass
 class Reply:
     """Raw backend answer. Either `data` (tool-call arguments as a dict) or
@@ -85,6 +102,22 @@ class Reply:
     text: Optional[str] = None
     input_tokens: Optional[int] = None
     output_tokens: Optional[int] = None
+
+
+_THOUGHT_RE = re.compile(r"<thought>.*?</thought>", re.DOTALL | re.IGNORECASE)
+
+
+def _extract_json_text(content: str) -> str:
+    """Models with built-in reasoning (Gemma 4, ...) sometimes answer in plain text with their
+    thinking inlined as <thought>...</thought> before the JSON. Drop the thinking, strip code
+    fences, and if prose is still wrapped around the object, keep just the outermost {...}."""
+    text = _strip_fences(_THOUGHT_RE.sub("", content or ""))
+    try:
+        json.loads(text)
+        return text
+    except ValueError:
+        start, end = text.find("{"), text.rfind("}")
+        return text[start:end + 1] if 0 <= start < end else text
 
 
 def _strip_fences(content: str) -> str:
@@ -177,7 +210,7 @@ class LLMClient:
         if reply.data is not None:
             return schema_model.model_validate(reply.data)
         if reply.text:
-            content = _strip_fences(reply.text)
+            content = _extract_json_text(reply.text)
             try:
                 return schema_model.model_validate(json.loads(content))
             except (json.JSONDecodeError, ValueError) as exc:
@@ -290,17 +323,31 @@ class OpenAICompatibleLLMClient(LLMClient):
         base_url: Optional[str] = None,
         api_key: str = "not-needed",
         max_tokens: Optional[int] = None,
+        tool_choice: str = "forced",
+        max_retries: int = 2,
     ):
+        """
+        tool_choice: "forced" pins the call to our function (Ollama, llama.cpp, vLLM, ...).
+            "auto" lets the server decide -- used for providers whose OpenAI-compatible
+            endpoint documents only tool_choice="auto" (Gemini). The prompt already
+            demands the function call, and plain-JSON replies are parsed as a fallback.
+        max_retries: HTTP-level retries (rate limits / transient errors) done by the SDK
+            with backoff; hosted free tiers need more than the SDK default of 2.
+        """
         cfg = get_config()
         super().__init__(model=model or cfg.local_model, max_tokens=max_tokens)
         self.base_url = base_url or cfg.local_base_url
         self.api_key = api_key
+        self.tool_choice = tool_choice
+        self.max_retries = max_retries
 
     def _client_instance(self):
         if self._client is None:
             import openai
 
-            self._client = openai.OpenAI(base_url=self.base_url, api_key=self.api_key)
+            self._client = openai.OpenAI(
+                base_url=self.base_url, api_key=self.api_key, max_retries=self.max_retries
+            )
         return self._client
 
     @staticmethod
@@ -354,16 +401,22 @@ class OpenAICompatibleLLMClient(LLMClient):
             )
             user_msg = content
 
-        response = client.chat.completions.create(
-            model=self.model,
-            max_tokens=self.max_tokens,
-            messages=[
-                {"role": "system", "content": system},
-                {"role": "user", "content": user_msg},
-            ],
-            tools=[tool_schema],
-            tool_choice={"type": "function", "function": {"name": tool_name}},
-        )
+        try:
+            response = client.chat.completions.create(
+                model=self.model,
+                max_tokens=self.max_tokens,
+                messages=[
+                    {"role": "system", "content": system},
+                    {"role": "user", "content": user_msg},
+                ],
+                tools=[tool_schema],
+                tool_choice=(
+                    "auto" if self.tool_choice == "auto"
+                    else {"type": "function", "function": {"name": tool_name}}
+                ),
+            )
+        except Exception as e:
+            raise _with_provider_detail(e) from e
         tin, tout = self._usage(response)
         message = response.choices[0].message
         if message.tool_calls:
@@ -381,9 +434,12 @@ class OpenAICompatibleLLMClient(LLMClient):
         if system_prompt:
             messages.append({"role": "system", "content": system_prompt})
         messages.append({"role": "user", "content": content})
-        response = client.chat.completions.create(
-            model=self.model, max_tokens=max_tokens, messages=messages
-        )
+        try:
+            response = client.chat.completions.create(
+                model=self.model, max_tokens=max_tokens, messages=messages
+            )
+        except Exception as e:
+            raise _with_provider_detail(e) from e
         tin, tout = self._usage(response)
         return Reply(
             text=response.choices[0].message.content or "",
@@ -392,8 +448,28 @@ class OpenAICompatibleLLMClient(LLMClient):
         )
 
 
+GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"
+
+
 def make_llm(backend: str, model: Optional[str] = None, base_url: Optional[str] = None) -> LLMClient:
-    """Factory used by main.py and evaluate.py."""
+    """Factory used by main.py and evaluate.py. Raises ValueError with a readable
+    message when a backend is missing something it needs."""
     if backend == "anthropic":
         return LLMClient(model=model)
+    if backend == "gemini":
+        key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        if not key:
+            raise ValueError(
+                "GEMINI_API_KEY is not set. Create a key in Google AI Studio and export it "
+                "(set GEMINI_API_KEY=... on Windows)."
+            )
+        if not model:
+            raise ValueError(
+                "--model is required with --backend gemini (model names change often; "
+                "pick a current Flash model from Google's model list)."
+            )
+        return OpenAICompatibleLLMClient(
+            model=model, base_url=base_url or GEMINI_BASE_URL, api_key=key,
+            tool_choice="auto", max_retries=6,
+        )
     return OpenAICompatibleLLMClient(model=model, base_url=base_url)

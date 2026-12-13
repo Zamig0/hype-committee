@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from typing import Optional
 
+from agents._common import product_block
 from config import get_config
 from llm import LLMClient
 from metrics import RunMetrics
@@ -21,7 +22,7 @@ class TrendHunterAgent:
         user_content = (
             "Normalize and summarize this raw scraped product data "
             "into a short factual brief (5-8 sentences):\n\n"
-            + raw.model_dump_json(indent=2)
+            + product_block(raw)
         )
         return self.llm.text_call(
             self.SYSTEM_PROMPT,

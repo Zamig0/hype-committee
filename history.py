@@ -35,13 +35,20 @@ CREATE TABLE IF NOT EXISTS evaluations (
     outcome_updated_at TEXT,
     outcome_notes TEXT,
     raw_json TEXT,
-    usage_json TEXT
+    usage_json TEXT,
+    stage TEXT DEFAULT 'committee',
+    reject_reasons TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_product_name ON evaluations(product_name);
 """
 
 # Columns added after the first release; added automatically to old databases.
-_MIGRATIONS = {"raw_json": "TEXT", "usage_json": "TEXT"}
+_MIGRATIONS = {
+    "raw_json": "TEXT",
+    "usage_json": "TEXT",
+    "stage": "TEXT DEFAULT 'committee'",
+    "reject_reasons": "TEXT",
+}
 
 _db_override: Optional[Path] = None
 
@@ -100,9 +107,11 @@ def save_evaluation(
     buy_url: Optional[str],
     confidence_score: int,
     hype_potential_analysis: str,
-    verdict_json: str,
+    verdict_json: Optional[str],
     raw_json: Optional[str] = None,
     usage_json: Optional[str] = None,
+    stage: str = "committee",
+    reject_reasons: Optional[str] = None,
 ) -> int:
     """Stores EVERY evaluated product (not just winners) so we can later ask
     whether low-scored products were missed opportunities."""
@@ -111,12 +120,14 @@ def save_evaluation(
         cur = conn.execute(
             """INSERT INTO evaluations
                (product_name, category, price_usd, buy_url, confidence_score,
-                hype_potential_analysis, verdict_json, evaluated_at, raw_json, usage_json)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                hype_potential_analysis, verdict_json, evaluated_at, raw_json, usage_json,
+                stage, reject_reasons)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (
                 product_name, category, price_usd, buy_url, confidence_score,
                 hype_potential_analysis, verdict_json,
                 datetime.now(timezone.utc).isoformat(), raw_json, usage_json,
+                stage, reject_reasons,
             ),
         )
         conn.commit()
@@ -159,6 +170,16 @@ def get_calibration_stats() -> dict:
             "SELECT COUNT(*) AS c FROM evaluations "
             "WHERE confidence_score >= ? AND outcome = 'sold_well'", (thr,)
         ).fetchone()["c"]
+        # The eliminator's misses: products it rejected (pre-screen or committee
+        # score below the threshold) that you tested anyway and that sold well.
+        elim_tested = conn.execute(
+            "SELECT COUNT(*) AS c FROM evaluations "
+            "WHERE confidence_score < ? AND outcome IN ('sold_well','sold_poorly')", (thr,)
+        ).fetchone()["c"]
+        elim_sold_well = conn.execute(
+            "SELECT COUNT(*) AS c FROM evaluations "
+            "WHERE confidence_score < ? AND outcome = 'sold_well'", (thr,)
+        ).fetchone()["c"]
 
         return {
             "total_winners_ever": total,
@@ -166,6 +187,8 @@ def get_calibration_stats() -> dict:
             "sold_well_count": sold_well,
             "hit_rate_pct": round(sold_well / tested * 100, 1) if tested > 0 else None,
             "reliable": tested >= cfg.min_tests_for_calibration,
+            "eliminated_tested": elim_tested,
+            "eliminated_sold_well": elim_sold_well,
         }
     finally:
         conn.close()
@@ -182,14 +205,16 @@ def list_recent(limit: int = 100) -> List[dict]:
         conn.close()
 
 
-def list_labeled() -> List[dict]:
+def list_labeled(committee_only: bool = False) -> List[dict]:
     """All evaluations with a real outcome (sold_well / sold_poorly): the
-    ground-truth set used by evaluate.py."""
+    ground-truth set used by evaluate.py. With committee_only=True, products
+    eliminated by the pre-screen (which never got a committee score) are left out."""
     conn = _connect()
     try:
+        extra = " AND COALESCE(stage, 'committee') = 'committee'" if committee_only else ""
         rows = conn.execute(
-            "SELECT * FROM evaluations WHERE outcome IN ('sold_well','sold_poorly') "
-            "ORDER BY evaluated_at"
+            "SELECT * FROM evaluations WHERE outcome IN ('sold_well','sold_poorly')"
+            + extra + " ORDER BY evaluated_at"
         ).fetchall()
         return [dict(r) for r in rows]
     finally:

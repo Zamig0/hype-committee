@@ -61,6 +61,16 @@ class Config:
     dedup_days: int = 7                 # reuse an evaluation younger than this
     min_tests_for_calibration: int = 5  # below this the hit rate is "unreliable"
 
+    # --- pre-screen (cheap rules applied BEFORE the LLM committee) -------
+    # Each rule only fires when the data exists: a missing signal is never
+    # treated as evidence against a product.
+    prescreen_enabled: bool = True
+    prescreen_min_rating: float = 3.8
+    prescreen_min_reviews: int = 30            # rating rule needs at least this many reviews
+    prescreen_max_similar_listings: int = 1000
+    prescreen_max_complaint_hits: int = 15
+    prescreen_min_trend_growth_pct: float = -25.0
+
     # --- LLM -------------------------------------------------------------
     anthropic_model: str = "claude-sonnet-4-6"
     local_model: str = "llama3.1"

@@ -92,3 +92,44 @@ def test_old_database_is_migrated(tmp_path):
         _save("new", raw_json="{}")
     finally:
         history.set_db_path(None)
+
+
+def test_old_rows_default_to_the_committee_stage(tmp_path):
+    path = tmp_path / "old2.db"
+    with sqlite3.connect(path) as conn:
+        conn.execute(
+            "CREATE TABLE evaluations (id INTEGER PRIMARY KEY AUTOINCREMENT, product_name TEXT NOT NULL,"
+            " category TEXT, price_usd REAL, buy_url TEXT, confidence_score INTEGER NOT NULL,"
+            " hype_potential_analysis TEXT, verdict_json TEXT, evaluated_at TEXT NOT NULL,"
+            " outcome TEXT NOT NULL DEFAULT 'untested', outcome_updated_at TEXT, outcome_notes TEXT)"
+        )
+        conn.execute("INSERT INTO evaluations (product_name, confidence_score, evaluated_at)"
+                     " VALUES ('legacy', 88, '2026-01-01T00:00:00+00:00')")
+    history.set_db_path(path)
+    try:
+        history.init_db()
+        assert history.list_recent()[0]["stage"] == "committee"
+    finally:
+        history.set_db_path(None)
+
+
+def test_eliminated_stats_count_the_eliminators_misses(tmp_db):
+    win = _save("Win", 90)
+    low = _save("LowScore", 50)
+    pre = history.save_evaluation("Pre", "c", 1.0, "u", 0, "", None, stage="prescreen",
+                                  reject_reasons='["Low rating"]')
+    history.update_outcome(win, "sold_well")
+    history.update_outcome(low, "sold_well")      # eliminated by the committee, but it sold
+    history.update_outcome(pre, "sold_poorly")    # eliminated by rules, and it did not sell
+    s = history.get_calibration_stats()
+    assert (s["eliminated_tested"], s["eliminated_sold_well"]) == (2, 1)
+    assert (s["tested_count"], s["sold_well_count"]) == (1, 1)   # winner stats unaffected
+
+
+def test_list_labeled_can_exclude_prescreen_rows(tmp_db):
+    a = _save("A", 90)
+    pre = history.save_evaluation("Pre", "c", 1.0, "u", 0, "", None, stage="prescreen")
+    history.update_outcome(a, "sold_well")
+    history.update_outcome(pre, "sold_well")
+    assert len(history.list_labeled()) == 2
+    assert [r["product_name"] for r in history.list_labeled(committee_only=True)] == ["A"]
